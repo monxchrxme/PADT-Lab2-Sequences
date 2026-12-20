@@ -1,7 +1,7 @@
 #include <gtest/gtest.h>
-#include "../src/sequences/mutable_array_sequence.hpp"
-#include "../src/sequences/mutable_list_sequence.hpp"
-#include "../src/types/option.hpp"
+#include "sequences/mutable_array_sequence.hpp"
+#include "sequences/mutable_list_sequence.hpp"
+#include "types/option.hpp"
 
 // solated tests for the Option<T> monad itself
 

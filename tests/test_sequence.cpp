@@ -1,8 +1,8 @@
 #include <gtest/gtest.h>
-#include "../src/sequences/mutable_array_sequence.hpp"
-#include "../src/sequences/immutable_list_sequence.hpp"
-#include "../src/types/exceptions.hpp"
-#include "../src/sequences/algorithms.hpp"
+#include "sequences/mutable_array_sequence.hpp"
+#include "sequences/immutable_list_sequence.hpp"
+#include "types/exceptions.hpp"
+#include "sequences/algorithms.hpp"
 #include <string>
 
 int square(const int& x) { return x * x; }

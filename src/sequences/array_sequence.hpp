@@ -1,7 +1,7 @@
 #pragma once
 
-#include "../interfaces/sequence.hpp"
-#include "../memory/dynamic_array.hpp"
+#include "interfaces/sequence.hpp"
+#include "memory/dynamic_array.hpp"
 #include <stdexcept>
 
 template <class T>

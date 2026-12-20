@@ -1,8 +1,8 @@
 #include <gtest/gtest.h>
-#include "../src/sequences/array_sequence.hpp"
-#include "../src/types/exceptions.hpp"
-#include "../src/sequences/mutable_array_sequence.hpp"
-#include "../src/sequences/algorithms.hpp"
+#include "sequences/array_sequence.hpp"
+#include "types/exceptions.hpp"
+#include "sequences/mutable_array_sequence.hpp"
+#include "sequences/algorithms.hpp"
 
 // anonymous namespace: functions are visible only inside this file (saves from linking conflicts)
 namespace {
@@ -137,7 +137,7 @@ TEST(ArraySequenceTest, FunctionalEngine) {
 
 // сross-copy and polymorphism tests (ICollection)
 
-#include "../src/sequences/mutable_list_sequence.hpp" // needed to create a donor list
+#include "sequences/mutable_list_sequence.hpp" // needed to create a donor list
 
 
 TEST(ArraySequenceTest, CrossConstructorFromList) {

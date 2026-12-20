@@ -1,7 +1,7 @@
 #pragma once
-#include "../interfaces/sequence.hpp"
+#include "interfaces/sequence.hpp"
 #include "mutable_array_sequence.hpp"
-#include "../types/pair.hpp"
+#include "types/pair.hpp"
 
 template <class T>
 Sequence<Sequence<T>*>* Split(const Sequence<T>* seq, bool (*condition)(const T&)) {

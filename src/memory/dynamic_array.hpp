@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../types/exceptions.hpp"
+#include "types/exceptions.hpp"
 #include <stdexcept>
 
 template <class T>

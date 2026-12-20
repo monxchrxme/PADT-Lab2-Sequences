@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include "../src/sequences/bit_sequence.hpp"
+#include "sequences/bit_sequence.hpp"
 #include <string>
 
 // anonymous namespace for test helper functions

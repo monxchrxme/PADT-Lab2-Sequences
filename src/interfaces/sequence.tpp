@@ -1,6 +1,6 @@
 #pragma once
 #include "sequence.hpp"
-#include "../types/exceptions.hpp"
+#include "types/exceptions.hpp"
 
 template <class T>
 Sequence<T>* Sequence<T>::slice(int index, int count, const Sequence<T>* elements) const {

@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
-#include "../src/sequences/mutable_array_sequence.hpp"
-#include "../src/sequences/immutable_array_sequence.hpp"
+#include "sequences/mutable_array_sequence.hpp"
+#include "sequences/immutable_array_sequence.hpp"
 
 // Mutable structure test
 // EXPECTATION: The method returns the same address (this), and the original object is modified

@@ -1,7 +1,7 @@
 #include <gtest/gtest.h>
-#include "../src/sequences/mutable_array_sequence.hpp"
-#include "../src/sequences/mutable_list_sequence.hpp"
-#include "../src/types/exceptions.hpp"
+#include "sequences/mutable_array_sequence.hpp"
+#include "sequences/mutable_list_sequence.hpp"
+#include "types/exceptions.hpp"
 
 // iterating over basic collections (Happy Path)
 

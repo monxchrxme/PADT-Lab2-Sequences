@@ -1,10 +1,10 @@
 #include <gtest/gtest.h>
-#include "../src/sequences/mutable_array_sequence.hpp"
-#include "../src/sequences/immutable_array_sequence.hpp"
-#include "../src/sequences/mutable_list_sequence.hpp"
-#include "../src/sequences/algorithms.hpp"
-#include "../src/types/pair.hpp"
-#include "../src/types/exceptions.hpp"
+#include "sequences/mutable_array_sequence.hpp"
+#include "sequences/immutable_array_sequence.hpp"
+#include "sequences/mutable_list_sequence.hpp"
+#include "sequences/algorithms.hpp"
+#include "types/pair.hpp"
+#include "types/exceptions.hpp"
 
 // complex test for slice
 

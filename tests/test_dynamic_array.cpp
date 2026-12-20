@@ -1,7 +1,7 @@
 #include <gtest/gtest.h>
 #include <stdexcept>
-#include "../src/memory/dynamic_array.hpp"
-#include "../src/types/exceptions.hpp"
+#include "memory/dynamic_array.hpp"
+#include "types/exceptions.hpp"
 
 // constructors test
 

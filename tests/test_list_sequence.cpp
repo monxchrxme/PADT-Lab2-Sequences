@@ -1,8 +1,8 @@
 #include <gtest/gtest.h>
-#include "../src/sequences/list_sequence.hpp"
-#include "../src/types/exceptions.hpp"
-#include "../src/sequences/mutable_list_sequence.hpp"
-#include "../src/sequences/algorithms.hpp"
+#include "sequences/list_sequence.hpp"
+#include "types/exceptions.hpp"
+#include "sequences/mutable_list_sequence.hpp"
+#include "sequences/algorithms.hpp"
 
 namespace {
     int list_square_mapper(const int& x) { return x * x; }
@@ -127,7 +127,7 @@ TEST(ListSequenceTest, FunctionalEngine) {
 
 // сross-copy and polymorphism tests (ICollection)
 
-#include "../src/sequences/mutable_array_sequence.hpp" // needed to create a donor list
+#include "sequences/mutable_array_sequence.hpp" // needed to create a donor list
 
 TEST(ListSequenceTest, CrossConstructorFromArray) {
     int data[] = {10, 20, 30};

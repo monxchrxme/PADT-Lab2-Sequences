@@ -1,7 +1,7 @@
 #pragma once
 
-#include "../interfaces/sequence.hpp"
-#include "../memory/linked_list.hpp"
+#include "interfaces/sequence.hpp"
+#include "memory/linked_list.hpp"
 #include <stdexcept>
 
 template <class T>

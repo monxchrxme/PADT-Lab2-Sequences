@@ -1,4 +1,5 @@
 #include "bit_sequence.hpp"
+#include <algorithm>
 
 class BitEnumerator : public IEnumerator<Bit> {
 private:

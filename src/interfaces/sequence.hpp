@@ -3,8 +3,8 @@
 #include "icollection.hpp"
 #include "ienumerable.hpp"
 #include "isequence_builder.hpp"
-#include "../types/exceptions.hpp"
-#include "../types/option.hpp"
+#include "types/exceptions.hpp"
+#include "types/option.hpp"
 
 template <class T>
 class Sequence : public ICollection<T>, public IEnumerable<T> {
@@ -20,12 +20,12 @@ public:
     Sequence<T>* clone() const override = 0;
 
     // getters
-    const T& get_first() const;
-    const T& get_last() const;
+    virtual const T& get_first() const;
+    virtual const T& get_last() const;
 
-    Sequence<T>* get_subsequence(int start_index, int end_index) const;
-    Sequence<T>* concat(Sequence<T> *list) const;
-    Sequence<T>* slice(int index, int count, const Sequence<T>* elements = nullptr) const;
+    virtual Sequence<T>* get_subsequence(int start_index, int end_index) const;
+    virtual Sequence<T>* concat(Sequence<T> *list) const;
+    virtual Sequence<T>* slice(int index, int count, const Sequence<T>* elements = nullptr) const;
 
     // modifying operations
     virtual Sequence<T>* append(const T &item) = 0;
@@ -34,8 +34,8 @@ public:
     virtual Sequence<T>* remove_at(int index) = 0;
 
     // where / reduce operations
-    Sequence<T>* where(bool (*predicate)(const T&)) const;
-    T reduce(T (*reducer)(const T&, const T&), const T &initial_value) const;
+    virtual Sequence<T>* where(bool (*predicate)(const T&)) const;
+    virtual T reduce(T (*reducer)(const T&, const T&), const T &initial_value) const;
 
     // Try-semantics
     Option<T> try_get_first() const;

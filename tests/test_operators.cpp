@@ -1,9 +1,9 @@
 #include <gtest/gtest.h>
 #include <sstream>
-#include "../src/sequences/mutable_array_sequence.hpp"
-#include "../src/sequences/mutable_list_sequence.hpp"
-#include "../src/sequences/bit_sequence.hpp"
-#include "../src/sequences/sequence_io.hpp"
+#include "sequences/mutable_array_sequence.hpp"
+#include "sequences/mutable_list_sequence.hpp"
+#include "sequences/bit_sequence.hpp"
+#include "sequences/sequence_io.hpp"
 
 // operator[] test
 

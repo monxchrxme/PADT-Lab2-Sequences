@@ -1,0 +1,7 @@
+/build*/
+/cmake-build-*/
+/_deps/
+/.idea/
+/.cache/
+/compile_commands.json
+.DS_Store

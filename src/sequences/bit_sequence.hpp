@@ -3,9 +3,9 @@
 #include <cstdint>
 #include <string>
 #include <stdexcept>
-#include "../interfaces/sequence.hpp"
+#include "interfaces/sequence.hpp"
 #include "mutable_array_sequence.hpp"
-#include "../types/bit.hpp"
+#include "types/bit.hpp"
 
 class BitSequence : public Sequence<Bit> {
 private:

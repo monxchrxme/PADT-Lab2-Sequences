@@ -1,43 +1,30 @@
 cmake_minimum_required(VERSION 3.20)
-# Называем проект и указываем язык (CXX = C++)
-project(Lab2_Sequences CXX)
+project(Lab2_Sequences LANGUAGES CXX)
 
-# Жестко требуем стандарт C++23. Отключаем нестандартные расширения компиляторов (GNU-экстеншены и т.д.)
-# для максимальной кроссплатформенности.
-set(CMAKE_CXX_STANDARD 23)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
-
-# Генерируем базу данных команд компиляции (compile_commands.json)
-# Это критически важно для корректной работы автодополнения (IntelliSense/clangd) в IDE.
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-
-# Лечим конфликты рантайма для MSVC (актуально для Windows)
-# Гарантирует, что и наш код, и gtest будут использовать одну и ту же версию стандартной библиотеки.
 if(MSVC OR CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "MSVC")
-    set(CMAKE_MSVC_RUNTIME_LIBRARY
-            "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL"
-            CACHE STRING "" FORCE
-    )
+    add_compile_options(/utf-8)
 endif()
 
-# Скачиваем и подключаем GoogleTest прямо из GitHub на этапе конфигурации CMake.
-include(FetchContent)
-FetchContent_Declare(
-        googletest
-        GIT_REPOSITORY https://github.com/google/googletest.git
-        GIT_TAG        v1.14.0
-)
-# Форсируем использование shared CRT для gtest (спасает от кучи ошибок линковки на Windows)
-set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
-FetchContent_MakeAvailable(googletest)
-
-# Включаем подсистему тестирования CTest в CMake
-enable_testing()
-# Подключаем макросы CMake для работы с GoogleTest (дает доступ к gtest_discover_tests)
-include(GoogleTest)
-
-# Подключаем исходный код (сначала src, чтобы цель seq_lib стала доступна для тестов)
 add_subdirectory(src)
-# Подключаем папку с тестами
-add_subdirectory(tests)
+
+if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
+    include(CTest)
+    if(BUILD_TESTING)
+        include(FetchContent)
+        if(POLICY CMP0135)
+            cmake_policy(SET CMP0135 NEW)
+        endif()
+        FetchContent_Declare(googletest
+            URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.tar.gz
+            URL_HASH SHA256=8ad598c73ad796e0d8280b082cebd82a630d73e73cd3c70057938a6501bba5d7
+        )
+        set(gtest_force_shared_crt ON CACHE BOOL "Use the shared MSVC runtime")
+        set(BUILD_GMOCK OFF CACHE BOOL "Build GoogleMock")
+        set(INSTALL_GTEST OFF CACHE BOOL "Install GoogleTest")
+        FetchContent_MakeAvailable(googletest)
+        include(GoogleTest)
+        add_subdirectory(tests)
+    endif()
+endif()

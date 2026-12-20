@@ -1,8 +1,8 @@
 #include <gtest/gtest.h>
-#include "../src/sequences/mutable_array_sequence.hpp"
-#include "../src/sequences/mutable_list_sequence.hpp"
-#include "../src/sequences/immutable_array_sequence.hpp"
-#include "../src/sequences/immutable_list_sequence.hpp"
+#include "sequences/mutable_array_sequence.hpp"
+#include "sequences/mutable_list_sequence.hpp"
+#include "sequences/immutable_array_sequence.hpp"
+#include "sequences/immutable_list_sequence.hpp"
 
 // Builder test for Mutable collections
 

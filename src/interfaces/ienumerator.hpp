@@ -1,5 +1,5 @@
 #pragma once
-#include "../types/exceptions.hpp"
+#include "types/exceptions.hpp"
 
 // abstract class for enumerator (interface enumerator)
 template <class T>

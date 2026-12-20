@@ -4,23 +4,66 @@
 
 ## Сборка и запуск
 
-Проект использует систему сборки CMake. Все команды выполняются из корневой директории проекта
+Нужны CMake 3.20 или новее и компилятор с поддержкой C++23. На macOS подойдут Xcode Command Line Tools, на Linux — GCC или Clang, на Windows — Visual Studio с компонентами C++. При первой сборке с тестами CMake загрузит GoogleTest 1.14.0 с GitHub и проверит SHA-256 архива.
 
-**1. Конфигурация и сборка проекта**
-```bash
-cmake -B build             # Конфигурация (выполняется единожды или при изменении CMakeLists.txt)
-cmake --build build        # Компиляция проекта
-```
-2. Запустить только исполняемую программу (интерфейс):
-```
-./build/src/Lab2_app       # Запуск основного исполняемого файла
+Выполните из корня проекта в терминале или PowerShell. Если меняли ОС или компилятор, используйте новый каталог сборки.
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release --parallel
 ```
 
-3. Запуск и фильтрация тестов
+| Генератор | Запуск |
+| --- | --- |
+| Makefiles или Ninja на macOS и Linux | `./build/src/Lab2_app` |
+| Xcode | `./build/src/Release/Lab2_app` |
+| Visual Studio | `.\build\src\Release\Lab2_app.exe` |
+| Ninja на Windows | `.\build\src\Lab2_app.exe` |
+
+Чтобы завершить программу, введите `0` в главном меню.
+
+## Тесты
+
+Первая команда запускает все тесты, вторая — только проверки ArraySequence.
+
+```sh
+ctest --test-dir build -C Release --output-on-failure
+ctest --test-dir build -C Release -R ArraySequenceTest --output-on-failure
 ```
-cd build && ctest --output-on-failure                         # Запуск всех тестов с выводом ошибок
-./build/tests/run_tests --gtest_filter="ArraySequenceTest*"   # Запуск конкретного набора тестов (Google Test)
+
+Для сборки без тестов и загрузки GoogleTest добавьте `-DBUILD_TESTING=OFF` к команде конфигурации.
+
+## Подключение как библиотеки
+
+Добавьте в `CMakeLists.txt` своего проекта после `project(...)`. При таком подключении собирается только статическая библиотека `seq_lib`. Цель `PADT::Sequences` передаёт потребителю путь к заголовкам и требование C++23.
+
+```cmake
+include(FetchContent)
+if(POLICY CMP0135)
+    cmake_policy(SET CMP0135 NEW)
+endif()
+FetchContent_Declare(padt_lab2
+    URL https://github.com/monxchrxme/PADT-Lab2-Sequences/archive/refs/heads/main.tar.gz
+)
+FetchContent_MakeAvailable(padt_lab2)
+
+add_executable(my_app main.cpp)
+target_link_libraries(my_app PRIVATE PADT::Sequences)
 ```
+
+Для воспроизводимой сборки замените `refs/heads/main` в URL на полный хеш нужного коммита. Чтобы использовать локальную копию, при конфигурации своего проекта задайте `-DFETCHCONTENT_SOURCE_DIR_PADT_LAB2=/путь/к/репозиторию`.
+
+Пример `main.cpp`
+
+```cpp
+#include <sequences/bit_sequence.hpp>
+
+int main() {
+    BitSequence bits("101");
+    return bits.get_length() == 3 ? 0 : 1;
+}
+```
+
 ## Архитектура и детали реализации
 1. Строгая семантика мутабельности
 
@@ -60,7 +103,7 @@ BitSequence — конкретная реализация Sequence (Sequence<Bit
 
 Перегружен в базовом классе Sequence только для чтения (const T&). Это критически важно для Immutable-последовательностей, чтобы исключить случайное изменение данных через индекс
 
-6. Свободные функции трансформации (utils.hpp)
+6. Свободные функции трансформации (sequences/algorithms.hpp)
 
 - Операции split, zip и unzip вынесены из классов-контейнеров в свободные функции
 - Данные операции изменяют базовый тип контейнера (например, Sequence<T> превращается в Sequence<Sequence<T>> при разбиении, или в Sequence<Pair<T, U>> при объединении)

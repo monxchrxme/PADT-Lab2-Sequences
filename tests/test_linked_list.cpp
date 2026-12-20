@@ -1,7 +1,7 @@
 #include <gtest/gtest.h>
 #include <stdexcept>
-#include "../src/memory/linked_list.hpp"
-#include "../src/types/exceptions.hpp"
+#include "memory/linked_list.hpp"
+#include "types/exceptions.hpp"
 
 // constructors test
 
